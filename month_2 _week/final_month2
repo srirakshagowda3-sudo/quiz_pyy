@@ -1,0 +1,938 @@
+import tkinter as tk
+from tkinter import messagebox
+import random
+
+
+# =========================================================
+# QUIZ MASTER - QUESTION BANK
+# =========================================================
+
+quiz_bank = {
+
+    "Maths": {
+        "Easy": [
+            {
+                "question": "What is 2 + 2?",
+                "options": ["3", "4", "5", "6"],
+                "answer": "4"
+            },
+            {
+                "question": "What is 10 - 3?",
+                "options": ["5", "6", "7", "8"],
+                "answer": "7"
+            },
+            {
+                "question": "What is 5 × 2?",
+                "options": ["7", "8", "10", "12"],
+                "answer": "10"
+            }
+        ],
+
+        "Hard": [
+            {
+                "question": "What is 12 × 8?",
+                "options": ["86", "96", "106", "116"],
+                "answer": "96"
+            },
+            {
+                "question": "What is 144 ÷ 12?",
+                "options": ["10", "11", "12", "14"],
+                "answer": "12"
+            },
+            {
+                "question": "What is 15²?",
+                "options": ["125", "200", "225", "250"],
+                "answer": "225"
+            },
+            {
+                "question": "What is 25 × 4?",
+                "options": ["75", "90", "100", "125"],
+                "answer": "100"
+            },
+            {
+                "question": "What is 200 - 87?",
+                "options": ["103", "113", "123", "133"],
+                "answer": "113"
+            }
+        ]
+    },
+
+
+    "Logical Reasoning": {
+        "Easy": [
+            {
+                "question": "What comes next: 2, 4, 6, 8, ?",
+                "options": ["9", "10", "11", "12"],
+                "answer": "10"
+            },
+            {
+                "question": "What comes next: 5, 10, 15, 20, ?",
+                "options": ["21", "25", "30", "35"],
+                "answer": "25"
+            },
+            {
+                "question": "Which number is different?",
+                "options": ["2", "4", "6", "9"],
+                "answer": "9"
+            }
+        ],
+
+        "Hard": [
+            {
+                "question": "What comes next: 2, 6, 12, 20, ?",
+                "options": ["24", "30", "32", "36"],
+                "answer": "30"
+            },
+            {
+                "question": "What comes next: 1, 4, 9, 16, ?",
+                "options": ["20", "24", "25", "30"],
+                "answer": "25"
+            },
+            {
+                "question": "What comes next: 1, 1, 2, 3, 5, 8, ?",
+                "options": ["11", "12", "13", "15"],
+                "answer": "13"
+            },
+            {
+                "question": "What comes next: 3, 9, 27, 81, ?",
+                "options": ["162", "243", "324", "729"],
+                "answer": "243"
+            },
+            {
+                "question": "If all cats are animals, can we say all animals are cats?",
+                "options": ["Yes", "No", "Always", "Sometimes"],
+                "answer": "No"
+            }
+        ]
+    },
+
+
+    "Verbal Ability": {
+        "Easy": [
+            {
+                "question": "What is the opposite of 'hot'?",
+                "options": ["Warm", "Cold", "Dry", "Bright"],
+                "answer": "Cold"
+            },
+            {
+                "question": "Which is a synonym of 'happy'?",
+                "options": ["Sad", "Angry", "Joyful", "Tired"],
+                "answer": "Joyful"
+            },
+            {
+                "question": "What is the opposite of 'big'?",
+                "options": ["Large", "Huge", "Small", "Tall"],
+                "answer": "Small"
+            }
+        ],
+
+        "Hard": [
+            {
+                "question": "What is a synonym of 'abundant'?",
+                "options": ["Rare", "Plentiful", "Empty", "Small"],
+                "answer": "Plentiful"
+            },
+            {
+                "question": "What is the opposite of 'ancient'?",
+                "options": ["Old", "Historic", "Modern", "Past"],
+                "answer": "Modern"
+            },
+            {
+                "question": "What does 'benevolent' mean?",
+                "options": ["Kind", "Angry", "Lazy", "Fearful"],
+                "answer": "Kind"
+            },
+            {
+                "question": "What is a synonym of 'brief'?",
+                "options": ["Long", "Short", "Huge", "Slow"],
+                "answer": "Short"
+            },
+            {
+                "question": "What is the opposite of 'expand'?",
+                "options": ["Increase", "Contract", "Grow", "Extend"],
+                "answer": "Contract"
+            }
+        ]
+    },
+
+
+    "English": {
+        "Easy": [
+            {
+                "question": "What is the plural of 'child'?",
+                "options": ["Childs", "Children", "Childes", "Child"],
+                "answer": "Children"
+            },
+            {
+                "question": "What is the past tense of 'go'?",
+                "options": ["Goed", "Gone", "Went", "Going"],
+                "answer": "Went"
+            },
+            {
+                "question": "Which word is a noun?",
+                "options": ["Run", "Happiness", "Quickly", "Beautiful"],
+                "answer": "Happiness"
+            }
+        ],
+
+        "Hard": [
+            {
+                "question": "What is the comparative form of 'good'?",
+                "options": ["Gooder", "Best", "Better", "More good"],
+                "answer": "Better"
+            },
+            {
+                "question": "What is the past participle of 'write'?",
+                "options": ["Wrote", "Writing", "Written", "Writes"],
+                "answer": "Written"
+            },
+            {
+                "question": "What is the plural of 'analysis'?",
+                "options": ["Analysises", "Analysis", "Analyses", "Analysi"],
+                "answer": "Analyses"
+            },
+            {
+                "question": "What type of word is 'quickly'?",
+                "options": ["Noun", "Verb", "Adjective", "Adverb"],
+                "answer": "Adverb"
+            },
+            {
+                "question": "What is the opposite of 'scarce'?",
+                "options": ["Rare", "Abundant", "Little", "Few"],
+                "answer": "Abundant"
+            }
+        ]
+    },
+
+
+    "Quantitative Aptitude": {
+        "Easy": [
+            {
+                "question": "What is 10% of 100?",
+                "options": ["5", "10", "20", "25"],
+                "answer": "10"
+            },
+            {
+                "question": "What is 50% of 200?",
+                "options": ["50", "75", "100", "150"],
+                "answer": "100"
+            },
+            {
+                "question": "If one pen costs ₹20, how much do 2 pens cost?",
+                "options": ["₹30", "₹40", "₹50", "₹60"],
+                "answer": "₹40"
+            }
+        ],
+
+        "Hard": [
+            {
+                "question": "What is 20% of 450?",
+                "options": ["80", "90", "100", "110"],
+                "answer": "90"
+            },
+            {
+                "question": "A ₹500 product has a 10% discount. What is the final price?",
+                "options": ["₹450", "₹460", "₹480", "₹490"],
+                "answer": "₹450"
+            },
+            {
+                "question": "What is the average of 10, 20 and 30?",
+                "options": ["15", "20", "25", "30"],
+                "answer": "20"
+            },
+            {
+                "question": "What is 15% of 800?",
+                "options": ["100", "110", "120", "130"],
+                "answer": "120"
+            },
+            {
+                "question": "If 5 workers work for 10 days, how many worker-days are required?",
+                "options": ["40", "50", "60", "70"],
+                "answer": "50"
+            }
+        ]
+    },
+
+
+    "General Knowledge": {
+        "Easy": [
+            {
+                "question": "What is the capital of India?",
+                "options": ["Mumbai", "New Delhi", "Bangalore", "Chennai"],
+                "answer": "New Delhi"
+            },
+            {
+                "question": "How many days are in a week?",
+                "options": ["5", "6", "7", "8"],
+                "answer": "7"
+            },
+            {
+                "question": "How many continents are there?",
+                "options": ["5", "6", "7", "8"],
+                "answer": "7"
+            }
+        ],
+
+        "Hard": [
+            {
+                "question": "What is the largest ocean?",
+                "options": [
+                    "Atlantic Ocean",
+                    "Indian Ocean",
+                    "Pacific Ocean",
+                    "Arctic Ocean"
+                ],
+                "answer": "Pacific Ocean"
+            },
+            {
+                "question": "Which planet is known as the Red Planet?",
+                "options": ["Earth", "Mars", "Venus", "Jupiter"],
+                "answer": "Mars"
+            },
+            {
+                "question": "How many bones are in an adult human body?",
+                "options": ["186", "206", "226", "246"],
+                "answer": "206"
+            },
+            {
+                "question": "What is the smallest prime number?",
+                "options": ["0", "1", "2", "3"],
+                "answer": "2"
+            },
+            {
+                "question": "Which is the largest planet?",
+                "options": ["Earth", "Saturn", "Jupiter", "Neptune"],
+                "answer": "Jupiter"
+            }
+        ]
+    },
+
+
+    "Geography": {
+        "Easy": [
+            {
+                "question": "What is the capital of Japan?",
+                "options": ["Tokyo", "Kyoto", "Osaka", "Hiroshima"],
+                "answer": "Tokyo"
+            },
+            {
+                "question": "What is the capital of France?",
+                "options": ["Rome", "Paris", "Madrid", "Berlin"],
+                "answer": "Paris"
+            },
+            {
+                "question": "What is the capital of India?",
+                "options": ["Mumbai", "New Delhi", "Kolkata", "Pune"],
+                "answer": "New Delhi"
+            }
+        ],
+
+        "Hard": [
+            {
+                "question": "What is the capital of Australia?",
+                "options": ["Sydney", "Melbourne", "Canberra", "Perth"],
+                "answer": "Canberra"
+            },
+            {
+                "question": "What is the capital of Canada?",
+                "options": ["Toronto", "Ottawa", "Vancouver", "Montreal"],
+                "answer": "Ottawa"
+            },
+            {
+                "question": "What is the capital of Brazil?",
+                "options": ["Rio", "Brasilia", "Sao Paulo", "Salvador"],
+                "answer": "Brasilia"
+            },
+            {
+                "question": "What is the capital of Switzerland?",
+                "options": ["Zurich", "Geneva", "Bern", "Basel"],
+                "answer": "Bern"
+            },
+            {
+                "question": "What is the capital of Norway?",
+                "options": ["Oslo", "Bergen", "Stockholm", "Helsinki"],
+                "answer": "Oslo"
+            }
+        ]
+    },
+
+
+    "Science": {
+        "Easy": [
+            {
+                "question": "What gas do humans need to breathe?",
+                "options": ["Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen"],
+                "answer": "Oxygen"
+            },
+            {
+                "question": "How many legs does a spider have?",
+                "options": ["6", "8", "10", "12"],
+                "answer": "8"
+            },
+            {
+                "question": "What is H₂O commonly called?",
+                "options": ["Salt", "Water", "Oxygen", "Hydrogen"],
+                "answer": "Water"
+            }
+        ],
+
+        "Hard": [
+            {
+                "question": "What is the chemical symbol for gold?",
+                "options": ["Ag", "Au", "Fe", "Go"],
+                "answer": "Au"
+            },
+            {
+                "question": "What is the basic unit of life?",
+                "options": ["Atom", "Cell", "Organ", "Tissue"],
+                "answer": "Cell"
+            },
+            {
+                "question": "What force keeps planets in orbit?",
+                "options": ["Friction", "Gravity", "Magnetism", "Pressure"],
+                "answer": "Gravity"
+            },
+            {
+                "question": "Which organ pumps blood?",
+                "options": ["Brain", "Lung", "Heart", "Kidney"],
+                "answer": "Heart"
+            },
+            {
+                "question": "What is approximately the speed of light?",
+                "options": ["30,000 km/s", "300,000 km/s", "3,000 km/s", "3,000,000 km/s"],
+                "answer": "300,000 km/s"
+            }
+        ]
+    },
+
+
+    "Computer Science": {
+        "Easy": [
+            {
+                "question": "What does CPU stand for?",
+                "options": [
+                    "Central Processing Unit",
+                    "Computer Personal Unit",
+                    "Central Program Utility",
+                    "Computer Processing User"
+                ],
+                "answer": "Central Processing Unit"
+            },
+            {
+                "question": "What does RAM stand for?",
+                "options": [
+                    "Random Access Memory",
+                    "Read Access Memory",
+                    "Rapid Application Memory",
+                    "Run Access Module"
+                ],
+                "answer": "Random Access Memory"
+            },
+            {
+                "question": "What does HTML stand for?",
+                "options": [
+                    "HyperText Markup Language",
+                    "HighText Machine Language",
+                    "Hyper Transfer Machine Language",
+                    "Home Tool Markup Language"
+                ],
+                "answer": "HyperText Markup Language"
+            }
+        ],
+
+        "Hard": [
+            {
+                "question": "What does SQL stand for?",
+                "options": [
+                    "Structured Query Language",
+                    "Simple Query Language",
+                    "System Query Logic",
+                    "Structured Question Language"
+                ],
+                "answer": "Structured Query Language"
+            },
+            {
+                "question": "Which data structure uses FIFO?",
+                "options": ["Stack", "Queue", "Tree", "Graph"],
+                "answer": "Queue"
+            },
+            {
+                "question": "Which data structure uses LIFO?",
+                "options": ["Queue", "Stack", "Tree", "Array"],
+                "answer": "Stack"
+            },
+            {
+                "question": "What does API stand for?",
+                "options": [
+                    "Application Programming Interface",
+                    "Application Program Internet",
+                    "Advanced Programming Interface",
+                    "Application Process Integration"
+                ],
+                "answer": "Application Programming Interface"
+            },
+            {
+                "question": "What does HTTP stand for?",
+                "options": [
+                    "HyperText Transfer Protocol",
+                    "High Transfer Text Protocol",
+                    "HyperText Transmission Program",
+                    "Host Transfer Text Protocol"
+                ],
+                "answer": "HyperText Transfer Protocol"
+            }
+        ]
+    },
+
+
+    "Programming": {
+        "Easy": [
+            {
+                "question": "Which keyword defines a function in Python?",
+                "options": ["function", "def", "fun", "define"],
+                "answer": "def"
+            },
+            {
+                "question": "Which symbol starts a comment in Python?",
+                "options": ["//", "#", "/*", "--"],
+                "answer": "#"
+            },
+            {
+                "question": "Which type stores True or False?",
+                "options": ["String", "Integer", "Boolean", "Float"],
+                "answer": "Boolean"
+            }
+        ],
+
+        "Hard": [
+            {
+                "question": "What is len([1, 2, 3])?",
+                "options": ["2", "3", "4", "1"],
+                "answer": "3"
+            },
+            {
+                "question": "Which Python structure stores key-value pairs?",
+                "options": ["List", "Tuple", "Dictionary", "Set"],
+                "answer": "Dictionary"
+            },
+            {
+                "question": "Which keyword creates a class?",
+                "options": ["object", "class", "struct", "create"],
+                "answer": "class"
+            },
+            {
+                "question": "Which method adds an item to a list?",
+                "options": ["add()", "insert()", "append()", "push()"],
+                "answer": "append()"
+            },
+            {
+                "question": "What does OOP stand for?",
+                "options": [
+                    "Object Oriented Programming",
+                    "Open Object Programming",
+                    "Object Operating Program",
+                    "Online Object Process"
+                ],
+                "answer": "Object Oriented Programming"
+            }
+        ]
+    }
+}
+
+
+# =========================================================
+# MAIN WINDOW
+# =========================================================
+
+root = tk.Tk()
+root.title("Quiz Master")
+root.geometry("750x600")
+root.resizable(False, False)
+
+
+# =========================================================
+# VARIABLES
+# =========================================================
+
+player_name = tk.StringVar()
+selected_category = tk.StringVar()
+selected_difficulty = tk.StringVar()
+
+questions = []
+current_question = 0
+score = 0
+selected_answer = tk.StringVar()
+
+
+# =========================================================
+# CLEAR SCREEN
+# =========================================================
+
+def clear_screen():
+    for widget in root.winfo_children():
+        widget.destroy()
+
+
+# =========================================================
+# WELCOME SCREEN
+# =========================================================
+
+def show_welcome():
+
+    clear_screen()
+
+    player_name.set("")
+    selected_category.set("Maths")
+    selected_difficulty.set("Easy")
+
+    tk.Label(
+        root,
+        text="QUIZ MASTER",
+        font=("Arial", 32, "bold")
+    ).pack(pady=40)
+
+    tk.Label(
+        root,
+        text="Test your knowledge and challenge yourself!",
+        font=("Arial", 15)
+    ).pack(pady=5)
+
+    tk.Label(
+        root,
+        text="Enter your name",
+        font=("Arial", 13, "bold")
+    ).pack(pady=(30, 5))
+
+    tk.Entry(
+        root,
+        textvariable=player_name,
+        font=("Arial", 14),
+        width=30
+    ).pack()
+
+    tk.Label(
+        root,
+        text="Choose Category",
+        font=("Arial", 13, "bold")
+    ).pack(pady=(25, 5))
+
+    category_menu = tk.OptionMenu(
+        root,
+        selected_category,
+        *quiz_bank.keys()
+    )
+
+    category_menu.config(
+        font=("Arial", 12),
+        width=25
+    )
+
+    category_menu.pack()
+
+    tk.Label(
+        root,
+        text="Choose Difficulty",
+        font=("Arial", 13, "bold")
+    ).pack(pady=(20, 5))
+
+    difficulty_menu = tk.OptionMenu(
+        root,
+        selected_difficulty,
+        "Easy",
+        "Hard"
+    )
+
+    difficulty_menu.config(
+        font=("Arial", 12),
+        width=25
+    )
+
+    difficulty_menu.pack()
+
+    tk.Button(
+        root,
+        text="START QUIZ",
+        font=("Arial", 14, "bold"),
+        width=22,
+        command=start_quiz
+    ).pack(pady=35)
+
+
+# =========================================================
+# START QUIZ
+# =========================================================
+
+def start_quiz():
+
+    global questions
+    global current_question
+    global score
+
+    if player_name.get().strip() == "":
+        messagebox.showwarning(
+            "Name Required",
+            "Please enter your name."
+        )
+        return
+
+    category = selected_category.get()
+    difficulty = selected_difficulty.get()
+
+    questions = quiz_bank[category][difficulty].copy()
+
+    random.shuffle(questions)
+
+    current_question = 0
+    score = 0
+
+    show_question()
+
+
+# =========================================================
+# QUESTION SCREEN
+# =========================================================
+
+def show_question():
+
+    clear_screen()
+
+    if current_question >= len(questions):
+        show_result()
+        return
+
+    category = selected_category.get()
+    difficulty = selected_difficulty.get()
+
+    tk.Label(
+        root,
+        text="QUIZ MASTER",
+        font=("Arial", 27, "bold")
+    ).pack(pady=25)
+
+    tk.Label(
+        root,
+        text=f"Question {current_question + 1} of {len(questions)}",
+        font=("Arial", 13)
+    ).pack()
+
+    tk.Label(
+        root,
+        text=f"{category}  •  {difficulty}",
+        font=("Arial", 11)
+    ).pack(pady=5)
+
+    tk.Label(
+        root,
+        text=questions[current_question]["question"],
+        font=("Arial", 20, "bold"),
+        wraplength=650
+    ).pack(pady=45)
+
+    selected_answer.set("")
+
+    for option in questions[current_question]["options"]:
+
+        tk.Radiobutton(
+            root,
+            text=option,
+            variable=selected_answer,
+            value=option,
+            font=("Arial", 14),
+            anchor="w",
+            width=35
+        ).pack(pady=5)
+
+    button_text = "SUBMIT" if current_question == len(questions) - 1 else "NEXT"
+
+    tk.Button(
+        root,
+        text=button_text,
+        font=("Arial", 13, "bold"),
+        width=20,
+        command=submit_answer
+    ).pack(pady=30)
+
+
+# =========================================================
+# SUBMIT ANSWER
+# =========================================================
+
+def submit_answer():
+
+    global current_question
+    global score
+
+    if selected_answer.get() == "":
+        messagebox.showwarning(
+            "Answer Required",
+            "Please select an answer."
+        )
+        return
+
+    correct_answer = questions[current_question]["answer"]
+
+    if selected_answer.get() == correct_answer:
+        score += 1
+
+    current_question += 1
+
+    show_question()
+
+
+# =========================================================
+# FINAL RESULT
+# =========================================================
+
+def show_result():
+
+    clear_screen()
+
+    total = len(questions)
+
+    percentage = (score / total) * 100
+
+    if percentage == 100:
+        result = "PERFECT SCORE!"
+    elif percentage >= 70:
+        result = "GREAT JOB!"
+    elif percentage >= 50:
+        result = "GOOD EFFORT!"
+    else:
+        result = "KEEP PRACTISING!"
+
+    tk.Label(
+        root,
+        text="QUIZ COMPLETE!",
+        font=("Arial", 30, "bold")
+    ).pack(pady=40)
+
+    tk.Label(
+        root,
+        text=f"Well done, {player_name.get()}!",
+        font=("Arial", 18)
+    ).pack(pady=5)
+
+    tk.Label(
+        root,
+        text=f"{score} / {total}",
+        font=("Arial", 30, "bold")
+    ).pack(pady=20)
+
+    tk.Label(
+        root,
+        text=result,
+        font=("Arial", 18, "bold")
+    ).pack(pady=10)
+
+    tk.Label(
+        root,
+        text=f"Category: {selected_category.get()}",
+        font=("Arial", 13)
+    ).pack(pady=3)
+
+    tk.Label(
+        root,
+        text=f"Difficulty: {selected_difficulty.get()}",
+        font=("Arial", 13)
+    ).pack(pady=3)
+
+    save_score()
+
+    tk.Button(
+        root,
+        text="PLAY AGAIN",
+        font=("Arial", 12, "bold"),
+        width=22,
+        command=show_welcome
+    ).pack(pady=(30, 8))
+
+    tk.Button(
+        root,
+        text="LEADERBOARD",
+        font=("Arial", 12, "bold"),
+        width=22,
+        command=show_leaderboard
+    ).pack(pady=8)
+
+    tk.Button(
+        root,
+        text="EXIT",
+        font=("Arial", 12, "bold"),
+        width=22,
+        command=root.destroy
+    ).pack(pady=8)
+
+
+# =========================================================
+# SAVE SCORE
+# =========================================================
+
+def save_score():
+
+    with open("scores.txt", "a") as file:
+
+        file.write(
+            f"{player_name.get()} | "
+            f"{selected_category.get()} | "
+            f"{selected_difficulty.get()} | "
+            f"{score}/{len(questions)}\n"
+        )
+
+
+# =========================================================
+# LEADERBOARD
+# =========================================================
+
+def show_leaderboard():
+
+    clear_screen()
+
+    tk.Label(
+        root,
+        text="LEADERBOARD",
+        font=("Arial", 28, "bold")
+    ).pack(pady=35)
+
+    try:
+
+        with open("scores.txt", "r") as file:
+            scores = file.readlines()
+
+    except FileNotFoundError:
+
+        scores = []
+
+    if not scores:
+
+        tk.Label(
+            root,
+            text="No scores recorded yet.",
+            font=("Arial", 15)
+        ).pack(pady=30)
+
+    else:
+
+        for line in scores[-10:]:
+
+            tk.Label(
+                root,
+                text=line.strip(),
+                font=("Arial", 12)
+            ).pack(pady=4)
+
+    tk.Button(
+        root,
+        text="BACK",
+        font=("Arial", 12, "bold"),
+        width=18,
+        command=show_welcome
+    ).pack(pady=30)
+
+
+# =========================================================
+# START APPLICATION
+# =========================================================
+
+show_welcome()
+
+root.mainloop()

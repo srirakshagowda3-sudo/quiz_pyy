@@ -1,0 +1,122 @@
+# ==========================================
+# WEEK 1 + WEEK 2 - PYTHON QUIZ PRACTICE
+# ==========================================
+
+
+# ---------- WEEK 1: LISTS ----------
+
+fruits = ["apple", "banana", "cherry"]
+
+print("Fruits:", fruits)
+print("First fruit:", fruits[0])
+print("Second fruit:", fruits[1])
+
+fruits.append("orange")
+
+print("Updated fruits:", fruits)
+print("Number of fruits:", len(fruits))
+
+
+# ---------- WEEK 1: LOOPS + INPUT ----------
+
+print("\nSimple Questions")
+
+simple_questions = [
+    "What is 2 + 2?",
+    "What colour is the sky?"
+]
+
+for q in simple_questions:
+    answer = input(q + " ")
+    print("You said:", answer)
+
+
+# ---------- WEEK 1: DICTIONARY ----------
+
+print("\nCapital Cities")
+
+capital = {
+    "France": "Paris",
+    "Japan": "Tokyo"
+}
+
+print(capital["France"])
+print(capital["Japan"])
+
+
+# ---------- WEEK 2: QUESTION DICTIONARY ----------
+
+print("\nQuestion Dictionary")
+
+q1 = {
+    "question": "What is 2 + 2?",
+    "answer": "4"
+}
+
+print(q1["question"])
+print("Correct answer is:", q1["answer"])
+
+
+# ---------- WEEK 2: QUIZ QUESTIONS ----------
+
+questions = [
+    {
+        "question": "What is 2 + 2?",
+        "answer": "4"
+    },
+    {
+        "question": "Capital of Japan?",
+        "answer": "Tokyo"
+    },
+    {
+        "question": "How many days in a week?",
+        "answer": "7"
+    }
+]
+
+
+# ---------- SHOW FIRST QUESTION ----------
+
+print("\nFirst question:", questions[0]["question"])
+print("Its answer:", questions[0]["answer"])
+
+
+# ---------- QUIZ ----------
+
+print("\n===== QUIZ STARTED =====")
+
+score = 0
+
+for item in questions:
+
+    user_answer = input(item["question"] + " ")
+
+    # Remove extra spaces and ignore capital letters
+    user_answer = user_answer.lower().strip()
+
+    # Check the answer
+    if user_answer == item["answer"].lower():
+        print("Correct!")
+        score = score + 1
+
+    else:
+        print("Wrong. The answer was:", item["answer"])
+
+
+# ---------- FINAL SCORE ----------
+
+print("\n===== QUIZ OVER =====")
+
+print("You scored", score, "out of", len(questions))
+
+
+# ---------- SCORE MESSAGE ----------
+
+if score == len(questions):
+    print("Perfect score! Amazing!")
+
+elif score >= len(questions) / 2:
+    print("Good job!")
+
+else:
+    print("Keep practising — you will get there!")
